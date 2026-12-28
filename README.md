@@ -5,23 +5,26 @@ Website for SDMS Imports. Plain HTML, CSS and one small JS file. No build step, 
 ## Pages
 
 ```
-index.html          Home: quick quote box, route map, steps, tracking example, transit times, services
-services.html       Services and the product categories shipped most often
-how-it-works.html   Six steps, freight options table, sea transit times by region
-about.html          Story, four promises and the FAQ (about.html#faq)
-contact.html        Quote request form, email, WhatsApp, social links
-privacy.html        Privacy notice
-404.html            Not found page
-assets/             css, js, fonts, favicons, social share image, email signature logo
+index.html      HOME
+about.html      ABOUT
+services.html   SERVICES
+operation.html  OPERATION: six steps, delivery options, sea transit times
+team.html       TEAM
+contact.html    CONTACT: quote form, email, WhatsApp, social links
+support.html    SUPPORT: help with an order, common questions
+privacy.html    Privacy notice (linked in the footer)
+404.html        Not found page
+_redirects      Sends old /how-it-works links to /operation
+assets/         css, js, fonts, favicons, share image, email signature logo
 ```
 
 The header and footer are repeated in each page. To change a nav link, email, phone or social link, search and replace across all `.html` files.
 
 ## Before going live
 
-1. **Contact details** are set to sirdurostore@gmail.com and WhatsApp +1 (613) 702-1050. To change them, edit the config block at the top of the build script, or search and replace across the `.html` files.
+1. **Contact details** are set to order@sdmsimports.com and WhatsApp +1 (613) 702-1050. To change them, edit the config block at the top of the build script, or search and replace across the `.html` files.
 2. **Social links.** Search for `sdmsimports` in the social links and swap in the real handles. Delete any platform not used.
-3. **Quote form.** Create a free form at https://formspree.io, then replace `YOUR_FORM_ID` in `contact.html` (the form `action`). Until then the form tells visitors to use WhatsApp or email.
+3. **Quote form.** It opens the visitor's WhatsApp or email with the request filled in, so it needs no account. To receive requests straight in the inbox instead, create a form at https://formspree.io and replace `YOUR_FORM_ID` in `contact.html`.
 4. **Copy check.** Read the About page and FAQ (fees, payment terms, team in China) and adjust anything that does not match how the business runs.
 
 ## How it is hosted

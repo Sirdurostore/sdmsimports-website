@@ -51,7 +51,7 @@ if (form) {
   });
 }
 
-// Quote form: posts to Formspree once the form ID is set in contact.html
+// Quote form: opens WhatsApp or email, or posts to Formspree once a form ID is set
 if (form) {
   const status = document.getElementById("formStatus");
   const button = form.querySelector("button[type=submit]");
@@ -96,7 +96,15 @@ if (form) {
       return;
     }
     if (form.action.includes("YOUR_FORM_ID")) {
-      show("The form is not connected yet. Please message us on WhatsApp or email for now.", true);
+      // No form service yet: open the visitor's own WhatsApp or email with the request filled in
+      const text = ["Quote request", ...[...new FormData(form)].filter(([k, v]) => k !== "_gotcha" && v.trim()).map(([k, v]) => `${k[0].toUpperCase()}${k.slice(1)}: ${v.trim()}`)].join("\n");
+      const byEmail = e.submitter?.value === "email";
+      const url = byEmail
+        ? `mailto:${form.dataset.email}?subject=${encodeURIComponent("Quote request")}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`
+        : `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+      if (byEmail) location.href = url;
+      else if (!window.open(url, "_blank")) location.href = url;
+      show(byEmail ? "Your email app should open with the request filled in. Press send there to finish." : "WhatsApp should open with your request filled in. Press send there to finish.");
       return;
     }
     button.style.width = button.offsetWidth + "px";
@@ -107,7 +115,7 @@ if (form) {
       if (!res.ok) throw new Error();
       form.reset();
       required.forEach(f => f.removeAttribute("aria-invalid"));
-      show("Thanks. Your request is in. We will reply within one working day.");
+      show("Thanks. Your request is in. We will reply within 6 hours.");
     } catch {
       show("That did not send. Please try again, or message us on WhatsApp.", true);
     } finally {
