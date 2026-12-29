@@ -105,6 +105,12 @@ if (form) {
       if (byEmail) location.href = url;
       else if (!window.open(url, "_blank")) location.href = url;
       show(byEmail ? "Your email app should open with the request filled in. Press send there to finish." : "WhatsApp should open with your request filled in. Press send there to finish.");
+      if (byEmail) {
+        // Many computers have no email app set up, so offer Gmail in the browser too
+        const gmail = Object.assign(document.createElement("a"), { target: "_blank", rel: "noopener", textContent: "Open it in Gmail" });
+        gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${form.dataset.email}&su=${encodeURIComponent("Quote request")}&body=${encodeURIComponent(text)}`;
+        status.append(" Nothing opened? ", gmail, ` or write to ${form.dataset.email}.`);
+      }
       return;
     }
     button.style.width = button.offsetWidth + "px";
@@ -115,7 +121,7 @@ if (form) {
       if (!res.ok) throw new Error();
       form.reset();
       required.forEach(f => f.removeAttribute("aria-invalid"));
-      show("Thanks. Your request is in. We will reply within 6 hours.");
+      show("Thanks. Your request is in. We will be in touch.");
     } catch {
       show("That did not send. Please try again, or message us on WhatsApp.", true);
     } finally {
