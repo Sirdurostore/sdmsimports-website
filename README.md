@@ -22,7 +22,7 @@ The header and footer are repeated in each page. To change a nav link, email, ph
 
 ## Before going live
 
-1. **Contact details** are set to order@sdmsimports.com and WhatsApp +1 (613) 702-1050. To change them, edit the config block at the top of the build script, or search and replace across the `.html` files.
+1. **Contact details** are set to order@sdmsimports.com (orders and quotes), support@sdmsimports.com (support) and WhatsApp +1 (613) 702-1050. To change them, edit the config block at the top of the build script, or search and replace across the `.html` files.
 2. **Social links.** Search for `sdmsimports` in the social links and swap in the real handles. Delete any platform not used.
 3. **Quote form.** It opens the visitor's WhatsApp or email with the request filled in, so it needs no account. To receive requests straight in the inbox instead, create a form at https://formspree.io and replace `YOUR_FORM_ID` in `contact.html`.
 4. **Copy check.** Read the About page and FAQ (fees, payment terms, team in China) and adjust anything that does not match how the business runs.
